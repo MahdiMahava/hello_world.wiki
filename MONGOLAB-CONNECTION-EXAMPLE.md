@@ -1,12 +1,22 @@
 MONGOLAB CONNECTION EXAMPLE
    <h1>COMMON STRUCTURE</h1>
 
-`var xhr = new XMLHttpRequest();
-   xhr.open('GET', 'https://api.mongolab.com/api/1/databases/mailhandler/collections/locks?apiKey=' +     mongoAPI_KEY, true);
+    // 1) Create connection
+
+   var xhr = new XMLHttpRequest();
+
+   //SPECIFY REQUEST TYPE, URL and PARAMETERS
+
+   xhr.open('GET', 'https://api.mongolab.com/api/1/databases/mailhandler/collections/locks?apiKey=' +   mongoAPI_KEY, true);
+
+   // SEND REQUEST
+
     xhr.send();
 
+  //WAIT UNTIL REPLY
    xhr.onreadystatechange = function()
    {
+
       if (xhr.readyState != 4) return;
       if (xhr.status != 200)
        {
@@ -23,11 +33,6 @@ MONGOLAB CONNECTION EXAMPLE
         }
    }
  }
- 
- `
-
-
-
  
 
 
@@ -46,10 +51,9 @@ function getalllocks()
    var xhr = new XMLHttpRequest();
    xhr.open('GET', 'https://api.mongolab.com/api/1/databases/mailhandler/collections/locks?apiKey=' + mongoAPI_KEY, true);
 
-   // 3. РћС‚СЃС‹Р»Р°РµРј Р·Р°РїСЂРѕСЃ
+
     xhr.send();
 
-  // 4. Р•СЃР»Рё РєРѕРґ РѕС‚РІРµС‚Р° СЃРµСЂРІРµСЂР° РЅРµ 200, С‚Рѕ СЌС‚Рѕ РѕС€РёР±РєР°
    xhr.onreadystatechange = function()
    {
          
